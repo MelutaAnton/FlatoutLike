@@ -1,0 +1,62 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const p=require('node:path'),f=require('node:fs');let d=process.cwd(),h;while(!f.existsSync(h=p.join(d,'.codex/hooks/pipeline.cjs'))){const u=p.dirname(d);if(u===d)throw Error('Project hook not found');d=u;}process.argv.splice(1,0,h);require(h)\" context",
+            "timeout": 30,
+            "statusMessage": "Loading Unity project progress"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const p=require('node:path'),f=require('node:fs');let d=process.cwd(),h;while(!f.existsSync(h=p.join(d,'.codex/hooks/pipeline.cjs'))){const u=p.dirname(d);if(u===d)throw Error('Project hook not found');d=u;}process.argv.splice(1,0,h);require(h)\" start",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const p=require('node:path'),f=require('node:fs');let d=process.cwd(),h;while(!f.existsSync(h=p.join(d,'.codex/hooks/pipeline.cjs'))){const u=p.dirname(d);if(u===d)throw Error('Project hook not found');d=u;}process.argv.splice(1,0,h);require(h)\" before",
+            "timeout": 30
+          }
+        ],
+        "matcher": "^(Bash|apply_patch)$"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const p=require('node:path'),f=require('node:fs');let d=process.cwd(),h;while(!f.existsSync(h=p.join(d,'.codex/hooks/pipeline.cjs'))){const u=p.dirname(d);if(u===d)throw Error('Project hook not found');d=u;}process.argv.splice(1,0,h);require(h)\" after",
+            "timeout": 30
+          }
+        ],
+        "matcher": "^(Bash|apply_patch)$"
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const p=require('node:path'),f=require('node:fs');let d=process.cwd(),h;while(!f.existsSync(h=p.join(d,'.codex/hooks/pipeline.cjs'))){const u=p.dirname(d);if(u===d)throw Error('Project hook not found');d=u;}process.argv.splice(1,0,h);require(h)\" stop",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

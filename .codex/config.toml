@@ -1,0 +1,8 @@
+model_reasoning_effort = "xhigh"
+model = "gpt-6.2-astra"
+[mcp_servers.mcp-unity]
+command = "node"
+args = ["Library/PackageCache/com.gamelovers.mcp-unity@0e9fdb65b3cc/Server~/build/index.js"]
+
+[mcp_servers.mcp-unity.env]
+UNITY_HOST = "127.0.0.1"
